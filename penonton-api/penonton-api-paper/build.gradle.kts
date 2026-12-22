@@ -5,6 +5,7 @@ plugins {
 }
 
 dependencies {
+    api(projects.penontonApi.penontonApiCommon)
     api("com.github.Thebjoredcraft.kotlin-commons:kcoms-api-paper:1.1.7")
 }
 

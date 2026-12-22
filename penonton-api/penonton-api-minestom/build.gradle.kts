@@ -4,6 +4,10 @@ plugins {
     `maven-publish`
 }
 
+dependencies {
+    api(projects.penontonApi.penontonApiCommon)
+}
+
 publishing {
     publications {
         create<MavenPublication>("maven") {
