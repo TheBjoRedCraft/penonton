@@ -1,5 +1,6 @@
 package dev.thebjoredcraft.penonton.api.common
 
+import dev.thebjoredcraft.kcoms.api.common.services.requiredService
 import dev.thebjoredcraft.penonton.api.common.player.PenontonPlayer
 import java.util.UUID
 
