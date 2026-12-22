@@ -1,22 +1,26 @@
+import org.jetbrains.kotlin.gradle.dsl.KotlinJvmProjectExtension
+
 plugins {
-    kotlin("jvm") version "2.4.21"
+    kotlin("jvm") version "2.4.0" apply false
+    id("com.gradleup.shadow") version "8.3.1"
 }
 
-group = "dev.thebjoredcraft.penonton"
-version = "1.0-SNAPSHOT"
-
-repositories {
-    mavenCentral()
+allprojects {
+    group = "dev.thebjoredcraft.candle"
+    version = "1.0.0"
 }
 
-dependencies {
-    testImplementation(kotlin("test"))
-}
+subprojects {
+    apply(plugin = "org.jetbrains.kotlin.jvm")
+    apply(plugin = "org.jetbrains.kotlin.jvm")
 
-kotlin {
-    jvmToolchain(25)
-}
+    repositories {
+        mavenCentral()
+        maven("https://jitpack.io/")
+        maven("https://repo.papermc.io/repository/maven-public/")
+    }
 
-tasks.test {
-    useJUnitPlatform()
+    extensions.configure<KotlinJvmProjectExtension> {
+        jvmToolchain(25)
+    }
 }

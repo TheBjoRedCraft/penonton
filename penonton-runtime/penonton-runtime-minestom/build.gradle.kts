@@ -1,22 +1,9 @@
 plugins {
     kotlin("jvm")
-}
-
-group = "dev.thebjoredcraft.penonton"
-version = "1.0-SNAPSHOT"
-
-repositories {
-    mavenCentral()
+    id("com.gradleup.shadow")
 }
 
 dependencies {
-    testImplementation(kotlin("test"))
-}
-
-kotlin {
-    jvmToolchain(25)
-}
-
-tasks.test {
-    useJUnitPlatform()
+    api(projects.penontonCore)
+    api(projects.penontonApi.penontonApiMinestom)
 }

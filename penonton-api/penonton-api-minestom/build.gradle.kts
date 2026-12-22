@@ -1,22 +1,15 @@
 plugins {
     kotlin("jvm")
+    id("com.gradleup.shadow")
+    `maven-publish`
 }
 
-group = "dev.thebjoredcraft.penonton"
-version = "1.0-SNAPSHOT"
-
-repositories {
-    mavenCentral()
-}
-
-dependencies {
-    testImplementation(kotlin("test"))
-}
-
-kotlin {
-    jvmToolchain(25)
-}
-
-tasks.test {
-    useJUnitPlatform()
+publishing {
+    publications {
+        create<MavenPublication>("maven") {
+            artifactId = project.name
+            version = project.version.toString()
+            from(components["java"])
+        }
+    }
 }
