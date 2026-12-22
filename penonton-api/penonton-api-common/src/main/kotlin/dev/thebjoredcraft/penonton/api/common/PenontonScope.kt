@@ -3,12 +3,12 @@ package dev.thebjoredcraft.penonton.api.common
 import dev.thebjoredcraft.penonton.api.common.player.PenontonPlayer
 import java.util.UUID
 
-interface PenontonScope<T : PenontonPlayer<T>> {
-    fun getPlayer(uuid: UUID): T?
+interface PenontonScope<T, P : PenontonPlayer<T>> {
+    fun getPlayer(uuid: UUID): P?
     
-    fun joinWatching(player: T)
-    fun leaveWatching(player: T)
+    fun joinWatching(player: P)
+    fun leaveWatching(player: P)
     
-    fun addWatchablePlayer(player: T)
-    fun removeWatchablePlayer(player: T)
+    fun addWatchablePlayer(player: P)
+    fun removeWatchablePlayer(player: P)
 }
